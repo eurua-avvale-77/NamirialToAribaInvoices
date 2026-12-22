@@ -14,7 +14,8 @@ service ProcessorService {
     entity AribaCustomers as projection on my.AribaCustomers;
     
     action getInvoices(NamirialCustomer : String,
-                       NamirialPassword : String) returns Invoices;
+                       NamirialPassword : String,
+                       FromDate: DateTime       ) returns Invoices;
     action getCustomers(
         DateFrom : DateTime,
         DateTo   : DateTime,

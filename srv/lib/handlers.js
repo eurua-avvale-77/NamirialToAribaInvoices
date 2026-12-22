@@ -41,7 +41,12 @@ async function getInvoices(req) {
                 Password: req.data.NamirialPassword
                 },
           paramFilter :   {
-            StateDataProcessing : 'ToDownload'
+          StateDataProcessing : 'ToDownload',
+          request: {
+          InvoiceDate: {
+           GreaterThanOrEqual: req.data.FromDate // data fattura da (inclusa)
+      }
+    }
           } 
         };
 

@@ -140,7 +140,11 @@ POST {{server}}/odata/v4/processor/getInvoices
 Content-Type: application/json
 Authorization: Basic {{username}}:{{password}}
 
-{}
+{
+	"NamirialCustomer": "0000001Test0024762",
+	"NamirialPassword": "RTYxOTY5MUY0RUY4NjFFODM1MENDOUNCM0ZGOTU3OTM=",
+  "FromDate" : "2026-01-01T00:00:00"
+}
 
 
 ### getCustomers

@@ -1,0 +1,13 @@
+cf enable-ssh 'NamirialToAriba-srv'
+cf restart 'NamirialToAriba-srv'
+cf ssh 'NamirialToAriba-srv' -c "kill -usr1 \`ps aux | grep -v grep | grep 'node /home/vcap/app/node_modules/.bin/cds' | cut -c14-16\`"
+cf ssh 'NamirialToAriba-srv' -L 9229:127.0.0.1:9229 -N -T
+
+APP_GUID=$(cf app NamirialToAriba-srv --guid)
+cf ssh-code                      # copia il passcode
+
+ssh -p 2222 -L 9229:localhost:9229 cf:$APP_GUID/0@ssh.cf.eu10-004.hana.ondemand.com
+# password: il passcode appena generato oGsKPOc_65fhvJvXJ3EcO-eJ-pjOpI0W
+
+kill -usr1 $(pgrep -f 'node /home/vcap/app/node_modules/.bin/cds-serve') o
+kill -usr1 $(pgrep -f 'cds-serve')
